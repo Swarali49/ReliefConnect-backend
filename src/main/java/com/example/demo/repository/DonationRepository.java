@@ -8,5 +8,9 @@ import java.util.List;
 
 public interface DonationRepository extends JpaRepository<Donation, Long> {
 
-    List<Donation> findByStatus(DonationStatus status);
+    List<Donation> findAllByOrderByIdDesc();
+
+    List<Donation> findByStatusOrderByIdDesc(DonationStatus status);
+
+    List<Donation> findByDonorEmailOrderByIdDesc(String donorEmail);
 }
